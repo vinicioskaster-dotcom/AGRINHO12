@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo de Fake News</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("https://images.unsplash.com/photo-1581090700227-1e8e1f3c3c7c") no-repeat center center fixed;
+      background-size: cover;
+      text-align: center;
+      padding: 20px;
+      color: white;
+    }
+
+    h1 {
+      margin-bottom: 5px;
+      text-shadow: 2px 2px 4px black;
+    }
+
+    p {
+      text-shadow: 2px 2px 4px black;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      width: 260px;
+      height: 260px;
+      perspective: 1000px;
+    }
+
+    .inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover .inner {
+      transform: rotateY(180deg);
+    }
+
+    .front, .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    .front {
+      background: rgba(255,255,255,0.95);
+      color: #333;
+    }
+
+    .front img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .back {
+      transform: rotateY(180deg);
+      color: white;
+      font-size: 14px;
+    }
+
+    .true {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+    }
+
+    .fake {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+    }
+
+    .back img {
+      width: 60px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🧠 Jogo de Fake News</h1>
+  <p>Passe o mouse nos cartões para descobrir se a notícia é verdadeira ou falsa</p>
+
+  <div class="container">
+
+    <!-- CARTÃO 1 -->
+    <div class="card">
+      <div class="inner">
+
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144" alt="vacina">
+          Brasil descobre vacina que cura todas as doenças
+        </div>
+
+        <div class="back fake">
+          ❌ FALSA<br><br>
+          <img src="https://cdn-icons-png.flaticon.com/512/564/564619.png">
+          Não existe vacina que cure todas as doenças.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARTÃO 2 -->
+    <div class="card">
+      <div class="inner">
+
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1588702547919-26089e690ecc" alt="celular">
+          Celular antes de dormir atrapalha o sono
+        </div>
+
+        <div class="back true">
+          ✔ VERDADEIRA<br><br>
+          <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png">
+          A luz azul pode prejudicar o sono.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARTÃO 3 -->
+    <div class="card">
+      <div class="inner">
+
+        <div class="front">
+          <img src="https://images.unsplash.com/photo-1611095973763-414019e72400" alt="jacaré">
+          Jacarés soltos nas ruas na pandemia
+        </div>
+
+        <div class="back fake">
+          ❌ FALSA<br><br>
+          <img src="https://cdn-icons-png.flaticon.com/512/564/564619.png">
+          Isso é um boato sem confirmação oficial.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
